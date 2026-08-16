@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Detalle de producto | AlisCorporation">
+    <title>Producto | AlisCorporation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .product-page {
+            width: min(1100px, calc(100% - 40px));
+            margin: 45px auto 80px;
+        }
+
+        .product-page-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 0;
+            background: transparent;
+            color: var(--pink);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 28px;
+        }
+
+        .product-page-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .product-page-image {
+            height: 540px;
+            overflow: hidden;
+            border-radius: 22px;
+            background: #f2f2f2;
+            box-shadow: var(--shadow);
+        }
+
+        .product-page-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .product-page-content h1 {
+            font-size: clamp(30px, 4vw, 46px);
+            line-height: 1.08;
+            margin: 8px 0 15px;
+        }
+
+        .product-page-price {
+            color: var(--pink);
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .product-page-description {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.85;
+            margin-bottom: 28px;
+        }
+
+        .product-page-characteristics h2 {
+            font-size: 18px;
+            margin-bottom: 13px;
+        }
+
+        .product-page-characteristics ul {
+            list-style: none;
+            display: grid;
+            gap: 9px;
+            margin-bottom: 28px;
+        }
+
+        .product-page-characteristics li {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .product-page-characteristics li i {
+            color: var(--green);
+            margin-right: 8px;
+        }
+
+        .product-page-quantity {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .product-page-quantity-picker {
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border: 1px solid #dddde2;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .product-page-quantity-picker button {
+            width: 40px;
+            height: 40px;
+            border: 0;
+            background: #fff;
+        }
+
+        .product-page-quantity-picker input {
+            width: 48px;
+            height: 40px;
+            border: 0;
+            outline: 0;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .product-page-add {
+            width: 100%;
+            border: 0;
+            border-radius: 10px;
+            padding: 15px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+            font-size: 13px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .product-page-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(245, 38, 104, .2);
+        }
+
+        .product-page-not-found {
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .product-page-not-found i {
+            color: var(--pink);
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .product-page-not-found h1 {
+            margin-bottom: 10px;
+        }
+
+        .product-page-not-found p {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 800px) {
+            .product-page-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .product-page-image {
+                height: 430px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .product-page {
+                width: calc(100% - 24px);
+                margin-top: 30px;
+            }
+
+            .product-page-image {
+                height: 330px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="./index.html#inicio" class="brand">
+            <span class="brand-icon"><i class="fa-solid fa-gem"></i></span>
+            <span>AlisCorporation</span>
+        </a>
+
+        <nav class="nav">
+            <a href="./index.html#inicio" class="nav-link">Inicio</a>
+            <a href="./index.html#catalogo" class="nav-link">Catálogo</a>
+            <a href="./index.html#contacto" class="nav-link">Contacto</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <button class="icon-button" id="openCart" aria-label="Abrir carrito">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="product-page" id="productPage">
+
+    <button class="product-page-back" id="backButton">
+        <i class="fa-solid fa-arrow-left"></i>
+        Volver al catálogo
+    </button>
+
+    <div id="productContent"></div>
+
+</main>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+        <div>
+            <span>Tu compra</span>
+            <h2>Tu carrito</h2>
+        </div>
+        <button id="closeCart" class="close-cart" aria-label="Cerrar carrito">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+        <div class="cart-total-row">
+            <span>Total</span>
+            <strong id="cartTotal">C$0.00</strong>
+        </div>
+
+        <button class="whatsapp-checkout" id="whatsappCheckout">
+            <i class="fa-brands fa-whatsapp"></i>
+            Realizar pedido por WhatsApp
+        </button>
+
+        <p class="shipping-note">Envío por delivery o retira en local</p>
+    </div>
+</aside>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <p>© 2026 AlisCorporation</p>
+
+        <!-- PEGA AQUÍ TUS REDES SOCIALES -->
+        <div class="social-links">
+            
+         <a href="https://www.tiktok.com/@TU_USUARIO" target="_blank">
+        <i class="fa-brands fa-tiktok"></i>
+         </a>
+    
+        </div>
+
+        <!-- PEGA AQUÍ TUS LOGOS / IMÁGENES -->
+        <div class="footer-images">
+             <img src="logo1.png" alt="Logo"> 
+        </div>
+    </div>
+</footer>
+
+<a href="#" class="floating-whatsapp" id="floatingWhatsapp" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+const WHATSAPP_NUMBER = "50577584996";
+
+const PRODUCTS = {
+    "producto-1": {
+        name: "Hawas For Him Black",
+        category: "Perfumes",
+        price: 1250,
+        image: "perfumes1.jpeg",
+        description: "Fragancia masculina con una presentación elegante.",
+        features: [
+            "Presentación elegante",
+            "Aroma exelente pa jalar gatitas",
+            "Ideal para ocasiones especiales"
+        ]
+    },
+
+    "producto-2": {
+        name: "Labial Para Damas",
+        category: "Maquillaje",
+        price: 180,
+        image: "imagen-maquillaje1.jpeg",
+        description: "Tinta labial de acabado moderno y colores intensos.",
+        features: [
+            "Color intenso",
+            "Fácil aplicación",
+            "Ideal para uso diario pa verse guapa"
+        ]
+    },
+
+    "producto-3": {
+        name: "9PM Pour Femme",
+        category: "Perfumes",
+        price: 1150,
+        image: "perfumes2.jpeg",
+        description: "Una fragancia elegante para complementar tu estilo.",
+        features: [
+            "Aroma salvaje",
+            "Presentación elegante",
+            "Ideal para ocasiones especiales"
+        ]
+    },
+
+    "producto-4": {
+        name: "Camisa Para Dama",
+        category: "Ropa",
+        price: 450,
+        image: "imagen-ropa1.jpeg",
+        description: "Diseño cómodo y casual para cualquier ocasión.",
+        features: [
+            "Facil de ponerse",
+            "Cómoda",
+            "Fácil de combinar"
+        ]
+    },
+
+    "producto-5": {
+        name: "Collar De Cruz Dorado",
+        category: "Joyería",
+        price: 320,
+        image: "joyeria1.jpeg",
+        description: "Accesorio delicado para complementar tu outfit.",
+        features: [
+            "Diseño elegante",
+            "Estilo delicado",
+            "Ideal para regalar"
+        ]
+    }
+};
+
+const money = value =>
+    `C$${Number(value).toLocaleString("es-NI", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    })}`;
+
+function openWhatsApp(message) {
+    window.open(
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+        "_blank"
+    );
+}
+
+const params = new URLSearchParams(window.location.search);
+const productId = params.get("id");
+const product = PRODUCTS[productId];
+
+const content = document.getElementById("productContent");
+
+if (!product) {
+    content.innerHTML = `
+        <div class="product-page-not-found">
+            <i class="fa-solid fa-box-open"></i>
+            <h1>Producto no encontrado</h1>
+            <p>El producto que buscas no está disponible.</p>
+            <button class="full-catalog-button" onclick="location.href='./index.html#catalogo'">
+                Volver al catálogo
+            </button>
+        </div>
+    `;
+} else {
+    document.title = `${product.name} | AlisCorporation`;
+
+    content.innerHTML = `
+        <div class="product-page-layout">
+
+            <div class="product-page-image">
+                <img src="${product.image}" alt="${product.name}">
+            </div>
+
+            <div class="product-page-content">
+
+                <span class="product-category">${product.category}</span>
+
+                <h1>${product.name}</h1>
+
+                <div class="product-page-price">
+                    ${money(product.price)}
+                </div>
+
+                <p class="product-page-description">
+                    ${product.description}
+                </p>
+
+                <div class="product-page-characteristics">
+                    <h2>Características</h2>
+
+                    <ul>
+                        ${product.features.map(feature => `
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                ${feature}
+                            </li>
+                        `).join("")}
+                    </ul>
+                </div>
+
+                <div class="product-page-quantity">
+                    <span>Cantidad</span>
+
+                    <div class="product-page-quantity-picker">
+                        <button id="minusQuantity">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+
+                        <input id="quantity" type="number" min="1" value="1">
+
+                        <button id="plusQuantity">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button class="product-page-add" id="addToCart">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Agregar al carrito
+                </button>
+
+            </div>
+        </div>
+    `;
+
+    const quantity = document.getElementById("quantity");
+
+    document.getElementById("minusQuantity").onclick = () => {
+        quantity.value = Math.max(1, Number(quantity.value) - 1);
+    };
+
+    document.getElementById("plusQuantity").onclick = () => {
+        quantity.value = Math.max(1, Number(quantity.value) + 1);
+    };
+
+    document.getElementById("addToCart").onclick = () => {
+        const amount = Math.max(1, Number(quantity.value) || 1);
+
+        const existing = cart.find(item => item.id === productId);
+
+        if (existing) {
+            existing.quantity += amount;
+        } else {
+            cart.push({
+                id: productId,
+                name: product.name,
+                price: product.price,
+                image: product.image,
+                quantity: amount
+            });
+        }
+
+        saveCart();
+        renderCart();
+
+window.addEventListener("pageshow", () => {
+    cart = JSON.parse(localStorage.getItem("alisCorporationCart")) || [];
+    renderCart();
+});
+        openCart();
+    };
+}
+
+
+/* ============================================================
+   CARRITO
+============================================================ */
+
+let cart = JSON.parse(localStorage.getItem("alisCorporationCart")) || [];
+
+const cartDrawer = document.getElementById("cartDrawer");
+const cartOverlay = document.getElementById("cartOverlay");
+const cartItems = document.getElementById("cartItems");
+const cartBadge = document.getElementById("cartBadge");
+const cartTotal = document.getElementById("cartTotal");
+
+function saveCart() {
+    localStorage.setItem(
+        "alisCorporationCart",
+        JSON.stringify(cart)
+    );
+}
+
+function openCart() {
+    cartDrawer.classList.add("open");
+    cartOverlay.classList.add("show");
+    document.body.classList.add("no-scroll");
+}
+
+function closeCart() {
+    cartDrawer.classList.remove("open");
+    cartOverlay.classList.remove("show");
+    document.body.classList.remove("no-scroll");
+}
+
+function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
+    saveCart();
+    renderCart();
+}
+
+function changeCartQuantity(id, amount) {
+    const item = cart.find(item => item.id === id);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        removeFromCart(id);
+        return;
+    }
+
+    saveCart();
+    renderCart();
+}
+
+function renderCart() {
+    const totalItems = cart.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+    );
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+
+    cartBadge.textContent = totalItems;
+    cartBadge.classList.toggle("show", totalItems > 0);
+    cartTotal.textContent = money(total);
+
+    if (!cart.length) {
+        cartItems.innerHTML = `
+            <div class="empty-cart">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <h3>Tu carrito está vacío</h3>
+                <p>Agrega productos para comenzar tu compra.</p>
+            </div>
+        `;
+        return;
+    }
+
+    cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+
+            <div class="cart-item-image">
+                <img src="${item.image}" alt="${item.name}">
+            </div>
+
+            <div class="cart-item-info">
+                <h3>${item.name}</h3>
+                <strong>${money(item.price)}</strong>
+
+                <div class="cart-item-bottom">
+
+                    <div class="quantity-controls">
+                        <button onclick="changeCartQuantity('${item.id}', -1)">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+
+                        <span>${item.quantity}</span>
+
+                        <button onclick="changeCartQuantity('${item.id}', 1)">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+
+                    <span class="cart-subtotal">
+                        ${money(item.price * item.quantity)}
+                    </span>
+
+                    <button
+                        class="remove-cart-item"
+                        onclick="removeFromCart('${item.id}')">
+                        <i class="fa-regular fa-trash-can"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    `).join("");
+}
+
+document.getElementById("openCart").onclick = openCart;
+document.getElementById("closeCart").onclick = closeCart;
+cartOverlay.onclick = closeCart;
+
+document.getElementById("whatsappCheckout").onclick = () => {
+    if (!cart.length) return;
+
+    const lines = cart.map(item =>
+        `• ${item.name} x${item.quantity} — ${money(item.price * item.quantity)}`
+    );
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+
+    openWhatsApp(
+        "Hola, quiero realizar este pedido:\n\n" +
+        lines.join("\n") +
+        `\n\nTotal: ${money(total)}`
+    );
+};
+
+document.getElementById("backButton").onclick = () => {
+    if (document.referrer && document.referrer.includes("index.html")) {
+        window.history.back();
+    } else {
+        window.location.href = "./index.html#catalogo";
+    }
+};
+document.getElementById("floatingWhatsapp").onclick = event => {
+    event.preventDefault();
+    openWhatsApp("Hola, quisiera información sobre los productos.");
+};
+
+renderCart();
+</script>
+
+</body>
+</html>

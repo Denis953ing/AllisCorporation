@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AlisCorporation - Tienda online">
+    <title>AlisCorporation | Tienda Online</title>
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header class="header">
+    <div class="header-inner">
+
+        <a href="#inicio" class="brand">
+            <span class="brand-icon"><i class="fa-solid fa-gem"></i></span>
+            <span>AlisCorporation</span>
+        </a>
+
+        <nav class="nav">
+            <a href="#inicio" class="nav-link active">Inicio</a>
+            <a href="#catalogo" class="nav-link">Catálogo</a>
+            <a href="#contacto" class="nav-link">Contacto</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <button class="icon-button cart-button" id="indexOpenCart" aria-label="Abrir carrito">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+
+            <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#contacto">Contacto</a>
+    </div>
+</header>
+
+
+<main>
+
+<!-- ============================================================
+     HERO / CARRUSEL
+     IMPORTANTE:
+     Cambia las rutas de imagen por tus banners.
+     data-product-id debe coincidir con el producto correspondiente.
+============================================================ -->
+<section class="hero" id="inicio">
+    <div class="hero-carousel" id="heroCarousel">
+
+        <!-- BANNER 1 -->
+        <article class="hero-slide active" data-product-id="producto-1">
+            <img src="imagen1.jpeg" alt="Promoción AlisCorporation">
+        </article>
+
+        <!-- BANNER 2 -->
+        <article class="hero-slide" data-product-id="producto-2">
+            <img src="imagen2.jpeg" alt="Promoción AlisCorporation">
+        </article>
+
+        <!-- BANNER 3 -->
+        <article class="hero-slide" data-product-id="producto-3">
+            <img src="imagen3.jpeg" alt="Promoción AlisCorporation">
+        </article>
+
+        <!-- Puedes copiar este bloque para agregar más banners -->
+
+        <button class="carousel-arrow previous" id="prevSlide" aria-label="Banner anterior">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <button class="carousel-arrow next" id="nextSlide" aria-label="Banner siguiente">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     CATALOGO
+============================================================ -->
+<section class="catalog-section" id="catalogo">
+
+    <div class="section-heading">
+        <span>Catálogo</span>
+        <h1>Encuentra lo que buscas</h1>
+        <p>Busca productos, filtra por categoría y entra a cada producto para ver todos sus detalles.</p>
+    </div>
+
+    <div class="catalog-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="catalogSearch" type="search" placeholder="Buscar productos...">
+    </div>
+
+    <div class="category-tabs" id="categoryTabs">
+        <button class="category-tab active" data-category="Todos">
+            <i class="fa-solid fa-grip"></i>
+            Todos
+        </button>
+
+        <button class="category-tab" data-category="Cuidado personal">
+            <i class="fa-solid fa-pump-soap"></i>
+            Cuidado personal
+        </button>
+
+        <button class="category-tab" data-category="Maquillaje">
+            <i class="fa-solid fa-lips"></i>
+            Maquillaje
+        </button>
+
+        <button class="category-tab" data-category="Ropa">
+            <i class="fa-solid fa-shirt"></i>
+            Ropa
+        </button>
+
+        <button class="category-tab" data-category="Perfumes">
+            <i class="fa-solid fa-spray-can-sparkles"></i>
+            Perfumes
+        </button>
+
+        <button class="category-tab" data-category="Joyería">
+            <i class="fa-regular fa-gem"></i>
+            Joyería
+        </button>
+    </div>
+
+    <div class="catalog-title-row">
+        <h2>Productos destacados</h2>
+        <span id="resultsCount"></span>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+
+        <!-- ========================================================
+             PLANTILLA DE PRODUCTO
+             Para agregar productos copia este article y cambia:
+             data-id, data-name, data-category, data-price,
+             imagen, nombre y descripción.
+        ========================================================= -->
+
+        <article class="product-card"
+                 data-id="producto-1"
+                 data-name="Hawas For Him Black"
+                 data-category="Perfumes"
+                 data-price="1250">
+
+            <div class="product-card-image">
+                <img src="perfumes1.jpeg" alt="">
+                <button class="favorite-button" aria-label="Favorito">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="product-card-body">
+                <span class="product-category">Perfumes</span>
+                <h3>Hawas For Him Black</h3>
+                <p>Fragancia masculina y elegante.</p>
+                <strong>C$1,250</strong>
+            </div>
+        </article>
+
+
+        <article class="product-card"
+                 data-id="producto-2"
+                 data-name="Labiales Para Damas"
+                 data-category="Maquillaje"
+                 data-price="600">
+
+            <div class="product-card-image">
+                <img src="imagen-maquillaje1.jpeg" alt="Labiales Rojo Vino">
+                <button class="favorite-button" aria-label="Favorito">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="product-card-body">
+                <span class="product-category">Maquillaje</span>
+                <h3>Labiales de base de cereza</h3>
+                <p>Tinta labial de acabado delicado y colores intensos.</p>
+                <strong>C$600</strong>
+            </div>
+        </article>
+
+
+        <article class="product-card"
+                 data-id="producto-3"
+                 data-name="9PM Pour Femme"
+                 data-category="Perfumes"
+                 data-price="1150">
+
+            <div class="product-card-image">
+                <img src="perfumes2.jpeg" alt="9PM Pour Femme">
+                <button class="favorite-button" aria-label="Favorito">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="product-card-body">
+                <span class="product-category">Perfumes</span>
+                <h3>9PM Pour Femme</h3>
+                <p>Una fragancia elegante para complementar tu estilo.</p>
+                <strong>C$1,150</strong>
+            </div>
+        </article>
+
+
+        <article class="product-card"
+                 data-id="producto-4"
+                 data-name="Camisa Para Dama"
+                 data-category="Ropa"
+                 data-price="450">
+
+            <div class="product-card-image">
+                <img src="imagen-ropa1.jpeg" alt="Camisa Para Dama">
+                <button class="favorite-button" aria-label="Favorito">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="product-card-body">
+                <span class="product-category">Ropa</span>
+                <h3>Camisa para dama</h3>
+                <p>Diseño cómodo y casual para cualquier ocasión.</p>
+                <strong>C$450</strong>
+            </div>
+        </article>
+
+
+        <article class="product-card"
+                 data-id="producto-5"
+                 data-name="Collar De Cruz Dorado"
+                 data-category="Joyería"
+                 data-price="320">
+
+            <div class="product-card-image">
+                <img src="joyeria1.jpeg" alt="Collar De Cruz Dorado">
+                <button class="favorite-button" aria-label="Favorito">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="product-card-body">
+                <span class="product-category">Joyería</span>
+                <h3>Collar De Cruz Dorado</h3>
+                <p>Accesorio delicado para complementar tu outfit.</p>
+                <strong>C$320</strong>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="empty-products" id="emptyProducts">
+        <i class="fa-solid fa-box-open"></i>
+        <h3>No encontramos productos</h3>
+        <p>Prueba con otro nombre o categoría.</p>
+    </div>
+
+    <button class="full-catalog-button" id="fullCatalogButton">
+        Ver catálogo completo
+    </button>
+
+</section>
+
+
+<!-- ============================================================
+     CONTACTO
+============================================================ -->
+<section class="contact-section" id="contacto">
+    <div>
+        <span>Atención al cliente</span>
+        <h2>¿Necesitas ayuda?</h2>
+        <p>Escríbenos directamente por WhatsApp y te ayudaremos con tu compra.</p>
+    </div>
+
+    <a href="#" class="whatsapp-contact" id="contactWhatsapp">
+        <i class="fa-brands fa-whatsapp"></i>
+        Escribir por WhatsApp
+    </a>
+</section>
+
+</main>
+
+
+<!-- ============================================================
+     CARRITO LATERAL
+============================================================ -->
+
+
+
+<!-- ============================================================
+     FOOTER
+     DEJA ESTE APARTADO PARA PEGAR TUS REDES E IMÁGENES.
+============================================================ -->
+<footer class="footer" id="footer">
+
+    <div class="footer-inner">
+
+        <p>© 2026 AlisCorporation</p>
+
+        <!-- ========================================================
+             REDES SOCIALES
+             Pega aquí tus enlaces e iconos.
+        ========================================================= -->
+        <div class="social-links" id="socialLinks">
+
+            <!-- EJEMPLO:
+            <a href="TU_LINK" target="_blank">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            -->
+
+        </div>
+
+        <!-- ========================================================
+             IMÁGENES / LOGOS / MÉTODOS DE PAGO
+             Pega aquí tus imágenes.
+        ========================================================= -->
+        <div class="footer-images" id="footerImages">
+            <!-- <img src="imagenes/logo.png" alt="Logo"> -->
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- WHATSAPP FLOTANTE -->
+<a href="#" class="floating-whatsapp" id="floatingWhatsapp" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+
+<script>
+/* ================================================================
+   CONFIGURACIÓN
+================================================================ */
+
+const WHATSAPP_NUMBER = "505XXXXXXXX";
+
+/*
+    CARACTERÍSTICAS DE LOS PRODUCTOS.
+    Agrega aquí las características usando el mismo data-id.
+*/
+const PRODUCT_DETAILS = {
+    "producto-1": {
+        description: "Fragancia femenina con una presentación elegante.",
+        features: [
+            "Presentación premium",
+            "Aroma elegante",
+            "Ideal para ocasiones especiales"
+        ]
+    },
+
+    "producto-2": {
+        description: "Tinta labial de acabado moderno y colores intensos.",
+        features: [
+            "Color intenso",
+            "Fácil aplicación",
+            "Ideal para uso diario"
+        ]
+    },
+
+    "producto-3": {
+        description: "Una fragancia elegante para complementar tu estilo.",
+        features: [
+            "Aroma sofisticado",
+            "Presentación elegante",
+            "Ideal para ocasiones especiales"
+        ]
+    },
+
+    "producto-4": {
+        description: "Diseño cómodo y casual para cualquier ocasión.",
+        features: [
+            "Diseño oversize",
+            "Cómoda",
+            "Fácil de combinar"
+        ]
+    },
+
+    "producto-5": {
+        description: "Accesorio delicado para complementar tu outfit.",
+        features: [
+            "Diseño elegante",
+            "Estilo delicado",
+            "Ideal para regalar"
+        ]
+    }
+};
+
+
+/* ================================================================
+   UTILIDADES
+================================================================ */
+
+const money = value =>
+    `C$${Number(value).toLocaleString("es-NI", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    })}`;
+
+function openWhatsApp(message) {
+    window.open(
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+        "_blank"
+    );
+}
+
+
+/* ================================================================
+   MENU MOBILE
+================================================================ */
+
+const mobileMenuButton = document.getElementById("mobileMenuButton");
+const mobileNav = document.getElementById("mobileNav");
+
+mobileMenuButton.addEventListener("click", () => {
+    mobileNav.classList.toggle("show");
+});
+
+document.querySelectorAll(".mobile-nav a").forEach(link => {
+    link.addEventListener("click", () => mobileNav.classList.remove("show"));
+});
+
+
+/* ================================================================
+   CARRUSEL
+================================================================ */
+
+const slides = document.querySelectorAll(".hero-slide");
+const dotsContainer = document.getElementById("carouselDots");
+
+let currentSlide = 0;
+let carouselInterval;
+
+slides.forEach((slide, index) => {
+    const dot = document.createElement("button");
+
+    dot.className = index === 0
+        ? "carousel-dot active"
+        : "carousel-dot";
+
+    dot.setAttribute("aria-label", `Ir al banner ${index + 1}`);
+
+    dot.addEventListener("click", event => {
+        event.stopPropagation();
+        showSlide(index);
+        restartCarousel();
+    });
+
+    dotsContainer.appendChild(dot);
+});
+
+const dots = document.querySelectorAll(".carousel-dot");
+
+function showSlide(index) {
+    currentSlide = (index + slides.length) % slides.length;
+
+    slides.forEach(slide => slide.classList.remove("active"));
+    dots.forEach(dot => dot.classList.remove("active"));
+
+    slides[currentSlide].classList.add("active");
+    dots[currentSlide].classList.add("active");
+}
+
+function restartCarousel() {
+    clearInterval(carouselInterval);
+    carouselInterval = setInterval(() => {
+        showSlide(currentSlide + 1);
+    }, 5000);
+}
+
+document.getElementById("prevSlide").addEventListener("click", event => {
+    event.stopPropagation();
+    showSlide(currentSlide - 1);
+    restartCarousel();
+});
+
+document.getElementById("nextSlide").addEventListener("click", event => {
+    event.stopPropagation();
+    showSlide(currentSlide + 1);
+    restartCarousel();
+});
+
+/* TODO el banner es clickeable */
+slides.forEach(slide => {
+    slide.addEventListener("click", event => {
+        if (event.target.closest(".carousel-arrow") ||
+            event.target.closest(".carousel-dot")) {
+            return;
+        }
+
+        openProductDetail(slide.dataset.productId);
+    });
+});
+
+restartCarousel();
+
+
+/* ================================================================
+   PRODUCTOS / BUSCADOR / FILTROS
+================================================================ */
+
+const productCards = [...document.querySelectorAll(".product-card")];
+const catalogSearch = document.getElementById("catalogSearch");
+const categoryTabs = document.querySelectorAll(".category-tab");
+const emptyProducts = document.getElementById("emptyProducts");
+const resultsCount = document.getElementById("resultsCount");
+
+let activeCategory = "Todos";
+
+function filterProducts() {
+    const query = catalogSearch.value.toLowerCase().trim();
+
+    let visible = 0;
+
+    productCards.forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        const category = card.dataset.category;
+
+        const matchesText = name.includes(query);
+        const matchesCategory =
+            activeCategory === "Todos" ||
+            category === activeCategory;
+
+        const show = matchesText && matchesCategory;
+
+        card.style.display = show ? "" : "none";
+
+        if (show) visible++;
+    });
+
+    emptyProducts.classList.toggle("show", visible === 0);
+
+    resultsCount.textContent =
+        visible === productCards.length
+            ? ""
+            : `${visible} producto${visible === 1 ? "" : "s"}`;
+}
+
+catalogSearch.addEventListener("input", filterProducts);
+categoryTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+
+        categoryTabs.forEach(item =>
+            item.classList.remove("active")
+        );
+
+        tab.classList.add("active");
+
+        activeCategory = tab.dataset.category;
+
+        filterProducts();
+    });
+});
+
+
+/* ================================================================
+   DETALLE DE PRODUCTO
+================================================================ */
+
+const catalogSection = document.getElementById("catalogo");
+const productDetail = document.getElementById("productDetail");
+
+const detailImage = document.getElementById("detailImage");
+const detailName = document.getElementById("detailName");
+const detailCategory = document.getElementById("detailCategory");
+const detailPrice = document.getElementById("detailPrice");
+const detailDescription = document.getElementById("detailDescription");
+const detailFeatures = document.getElementById("detailFeatures");
+const detailQuantity = document.getElementById("detailQuantity");
+
+let selectedProduct = null;
+
+function getProductFromCard(id) {
+    const card = document.querySelector(
+        `.product-card[data-id="${id}"]`
+    );
+
+    if (!card) return null;
+
+    const image = card.querySelector("img");
+
+    const extra = PRODUCT_DETAILS[id] || {};
+
+    return {
+        id,
+        name: card.dataset.name,
+        category: card.dataset.category,
+        price: Number(card.dataset.price),
+        image: image ? image.getAttribute("src") : "",
+        description:
+            extra.description ||
+            card.querySelector("p")?.textContent ||
+            "",
+        features: extra.features || []
+    };
+}
+
+function openProductDetail(id) {
+    const product = getProductFromCard(id);
+    if (!product) return;
+
+    window.location.href = `./producto.html?id=${encodeURIComponent(id)}`;
+}
+
+productCards.forEach(card => {
+    card.addEventListener("click", event => {
+
+        if (event.target.closest(".favorite-button")) {
+            return;
+        }
+
+        openProductDetail(card.dataset.id);
+    });
+});
+
+document.getElementById("backToCatalog").addEventListener("click", () => {
+    productDetail.hidden = true;
+    catalogSection.hidden = false;
+
+    catalogSection.scrollIntoView({
+        behavior: "smooth"
+    });
+});
+
+document.getElementById("detailMinus").addEventListener("click", () => {
+    detailQuantity.value =
+        Math.max(1, Number(detailQuantity.value) - 1);
+});
+
+document.getElementById("detailPlus").addEventListener("click", () => {
+    detailQuantity.value =
+        Math.max(1, Number(detailQuantity.value) + 1);
+});
+
+
+/* ================================================================
+   CARRITO
+================================================================ */
+
+let cart = JSON.parse(localStorage.getItem("alisCorporationCart")) || [];
+
+const cartDrawer = document.getElementById("cartDrawer");
+const cartOverlay = document.getElementById("cartOverlay");
+const cartItems = document.getElementById("cartItems");
+const cartBadge = document.getElementById("cartBadge");
+const cartTotal = document.getElementById("cartTotal");
+
+function saveCart() {
+    localStorage.setItem(
+        "alisCorporationCart",
+        JSON.stringify(cart)
+    );
+}
+
+function openCart() {
+    cartDrawer.classList.add("open");
+    cartOverlay.classList.add("show");
+    document.body.classList.add("no-scroll");
+}
+
+function closeCart() {
+    cartDrawer.classList.remove("open");
+    cartOverlay.classList.remove("show");
+    document.body.classList.remove("no-scroll");
+}
+
+function addToCart(product, quantity = 1) {
+
+    const existing = cart.find(item => item.id === product.id);
+
+    if (existing) {
+        existing.quantity += quantity;
+    } else {
+        cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            quantity
+        });
+    }
+
+    saveCart();
+    renderCart();
+
+    openCart();
+}
+
+function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
+
+    saveCart();
+    renderCart();
+}
+
+function changeCartQuantity(id, amount) {
+
+    const item = cart.find(product => product.id === id);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        removeFromCart(id);
+        return;
+    }
+
+    saveCart();
+    renderCart();
+}
+
+function renderCart() {
+
+    const totalItems = cart.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+    );
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+
+    cartBadge.textContent = totalItems;
+    cartBadge.classList.toggle("show", totalItems > 0);
+
+    cartTotal.textContent = money(total);
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML = `
+            <div class="empty-cart">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <h3>Tu carrito está vacío</h3>
+                <p>Agrega productos para comenzar tu compra.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+
+            <div class="cart-item-image">
+                <img src="${item.image}" alt="${item.name}">
+            </div>
+
+            <div class="cart-item-info">
+
+                <h3>${item.name}</h3>
+
+                <strong>${money(item.price)}</strong>
+
+                <div class="cart-item-bottom">
+
+                    <div class="quantity-controls">
+
+                        <button onclick="changeCartQuantity('${item.id}', -1)">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+
+                        <span>${item.quantity}</span>
+
+                        <button onclick="changeCartQuantity('${item.id}', 1)">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+
+                    </div>
+
+                    <span class="cart-subtotal">
+                        ${money(item.price * item.quantity)}
+                    </span>
+
+                    <button
+                        class="remove-cart-item"
+                        onclick="removeFromCart('${item.id}')"
+                        aria-label="Eliminar producto">
+                        <i class="fa-regular fa-trash-can"></i>
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    `).join("");
+}
+
+
+/* Agregar desde el detalle */
+document.getElementById("addDetailToCart").addEventListener("click", () => {
+
+    if (!selectedProduct) return;
+
+    const quantity =
+        Math.max(1, Number(detailQuantity.value) || 1);
+
+    addToCart(selectedProduct, quantity);
+});
+
+
+/* Abrir / cerrar carrito */
+document.getElementById("openCart").addEventListener("click", openCart);
+document.getElementById("closeCart").addEventListener("click", closeCart);
+cartOverlay.addEventListener("click", closeCart);
+
+
+/* Pedido completo por WhatsApp */
+document.getElementById("whatsappCheckout").addEventListener("click", () => {
+
+    if (!cart.length) return;
+
+    const lines = cart.map(item =>
+        `• ${item.name} x${item.quantity} — ${money(item.price * item.quantity)}`
+    );
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+
+    const message =
+        "Hola, quiero realizar este pedido:%0A%0A" +
+        lines.map(line => encodeURIComponent(line)).join("%0A") +
+        "%0A%0ATotal: " +
+        encodeURIComponent(money(total));
+
+    openWhatsApp(decodeURIComponent(message));
+});
+
+
+/* ================================================================
+   FAVORITOS
+================================================================ */
+
+document.querySelectorAll(".favorite-button").forEach(button => {
+
+    button.addEventListener("click", event => {
+
+        event.stopPropagation();
+
+        const icon = button.querySelector("i");
+
+        icon.classList.toggle("fa-regular");
+        icon.classList.toggle("fa-solid");
+
+        button.classList.toggle("liked");
+    });
+});
+
+
+/* ================================================================
+   CONTACTO / WHATSAPP
+================================================================ */
+
+document.getElementById("loginButton").addEventListener("click", () => {
+    openWhatsApp(
+        "Hola, quisiera comunicarme con atención al cliente."
+    );
+});
+
+document.getElementById("contactWhatsapp").addEventListener("click", event => {
+    event.preventDefault();
+
+    openWhatsApp(
+        "Hola, quisiera información sobre los productos."
+    );
+});
+
+document.getElementById("floatingWhatsapp").addEventListener("click", event => {
+    event.preventDefault();
+
+    openWhatsApp(
+        "Hola, quisiera información sobre los productos."
+    );
+});
+
+
+/* ================================================================
+   BOTON CATALOGO COMPLETO
+================================================================ */
+
+document.getElementById("fullCatalogButton").addEventListener("click", () => {
+    catalogSearch.value = "";
+    activeCategory = "Todos";
+
+    categoryTabs.forEach(tab => {
+        tab.classList.toggle(
+            "active",
+            tab.dataset.category === "Todos"
+        );
+    });
+
+    filterProducts();
+
+    catalogSection.scrollIntoView({
+        behavior: "smooth"
+    });
+});
+
+
+/* ================================================================
+   INICIO
+================================================================ */
+
+renderCart();
+filterProducts();
+
+/* Mantener el carrito sincronizado al regresar de producto.html */
+window.addEventListener("pageshow", () => {
+    cart = JSON.parse(localStorage.getItem("alisCorporationCart")) || [];
+    renderCart();
+});
+
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+        cart = JSON.parse(localStorage.getItem("alisCorporationCart")) || [];
+        renderCart();
+    }
+});
+
+
+
+
+
+
+/* ============================================================
+   CARRITO DEL INDEX
+   Mismo carrito que producto.html mediante localStorage.
+============================================================ */
+
+const INDEX_CART_KEY = "alisCorporationCart";
+let indexCart = JSON.parse(localStorage.getItem(INDEX_CART_KEY)) || [];
+
+const indexCartDrawer = document.getElementById("indexCartDrawer");
+const indexCartOverlay = document.getElementById("indexCartOverlay");
+const indexCartItems = document.getElementById("indexCartItems");
+const indexCartTotal = document.getElementById("indexCartTotal");
+const indexOpenCart = document.getElementById("indexOpenCart");
+const indexCloseCart = document.getElementById("indexCloseCart");
+
+function indexMoney(value) {
+    return `C$${Number(value).toLocaleString("es-NI", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    })}`;
+}
+
+function syncIndexCart() {
+    try {
+        indexCart = JSON.parse(localStorage.getItem(INDEX_CART_KEY)) || [];
+    } catch {
+        indexCart = [];
+    }
+    renderIndexCart();
+}
+
+function renderIndexCart() {
+    if (!indexCartItems || !indexCartTotal) return;
+
+    const total = indexCart.reduce(
+        (sum, item) => sum + Number(item.price || 0) * Number(item.quantity || 0),
+        0
+    );
+
+    indexCartTotal.textContent = indexMoney(total);
+
+    if (!indexCart.length) {
+        indexCartItems.innerHTML = `
+            <div class="index-empty-cart">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <h3>Tu carrito está vacío</h3>
+                <p>Los productos que agregues desde la página del producto aparecerán aquí.</p>
+            </div>
+        `;
+        return;
+    }
+
+    indexCartItems.innerHTML = indexCart.map(item => `
+        <article class="index-cart-item">
+            <div class="index-cart-image">
+                <img src="${item.image}" alt="${item.name}">
+            </div>
+
+            <div class="index-cart-info">
+                <h3>${item.name}</h3>
+                <span>${indexMoney(item.price)} por unidad</span>
+
+                <div class="index-cart-controls">
+                    <button type="button" onclick="indexChangeQty('${item.id}', -1)">
+                        <i class="fa-solid fa-minus"></i>
+                    </button>
+
+                    <strong>${item.quantity}</strong>
+
+                    <button type="button" onclick="indexChangeQty('${item.id}', 1)">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+
+                    <b>${indexMoney(item.price * item.quantity)}</b>
+
+                    <button
+                        type="button"
+                        class="index-remove-item"
+                        onclick="indexRemoveItem('${item.id}')"
+                        aria-label="Eliminar">
+                        <i class="fa-regular fa-trash-can"></i>
+                    </button>
+                </div>
+            </div>
+        </article>
+    `).join("");
+}
+
+function indexChangeQty(id, amount) {
+    const item = indexCart.find(product => product.id === id);
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        indexCart = indexCart.filter(product => product.id !== id);
+    }
+
+    localStorage.setItem(INDEX_CART_KEY, JSON.stringify(indexCart));
+    renderIndexCart();
+}
+
+function indexRemoveItem(id) {
+    indexCart = indexCart.filter(product => product.id !== id);
+    localStorage.setItem(INDEX_CART_KEY, JSON.stringify(indexCart));
+    renderIndexCart();
+}
+
+function openIndexCart() {
+    syncIndexCart();
+    indexCartDrawer.classList.add("open");
+    indexCartOverlay.classList.add("show");
+    indexCartDrawer.setAttribute("aria-hidden", "false");
+    document.body.classList.add("no-scroll");
+}
+
+function closeIndexCart() {
+    indexCartDrawer.classList.remove("open");
+    indexCartOverlay.classList.remove("show");
+    indexCartDrawer.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("no-scroll");
+}
+
+indexOpenCart?.addEventListener("click", openIndexCart);
+indexCloseCart?.addEventListener("click", closeIndexCart);
+indexCartOverlay?.addEventListener("click", closeIndexCart);
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeIndexCart();
+});
+
+window.addEventListener("pageshow", syncIndexCart);
+
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) syncIndexCart();
+});
+
+document.getElementById("indexWhatsappCheckout")?.addEventListener("click", () => {
+    syncIndexCart();
+    if (!indexCart.length) return;
+
+    const lines = indexCart.map(item =>
+        `• ${item.name} x${item.quantity} — ${indexMoney(item.price * item.quantity)}`
+    );
+
+    const total = indexCart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+
+    const number = "505XXXXXXXX";
+
+    window.open(
+        `https://wa.me/${number}?text=${encodeURIComponent(
+            "Hola, quiero realizar este pedido:\n\n" +
+            lines.join("\n") +
+            `\n\nTotal: ${indexMoney(total)}`
+        )}`,
+        "_blank"
+    );
+});
+
+syncIndexCart();
+
+</script>
+
+
+<!-- ============================================================
+     CARRITO DEL INDEX
+     Este carrito es independiente visualmente del carrito de producto,
+     pero usa el MISMO localStorage: alisCorporationCart.
+============================================================ -->
+
+
+
+<!-- ============================================================
+     CARRITO DEL INDEX
+============================================================ -->
+<div class="index-cart-overlay" id="indexCartOverlay"></div>
+
+<aside class="index-cart-drawer" id="indexCartDrawer" aria-hidden="true">
+
+    <div class="index-cart-header">
+        <div>
+            <span>Tu compra</span>
+            <h2>Tu carrito</h2>
+        </div>
+
+        <button id="indexCloseCart" class="index-close-cart" aria-label="Cerrar carrito">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="index-cart-items" id="indexCartItems"></div>
+
+    <div class="index-cart-footer">
+        <div class="index-cart-total">
+            <span>Total</span>
+            <strong id="indexCartTotal">C$0.00</strong>
+        </div>
+
+        <button class="index-whatsapp-checkout" id="indexWhatsappCheckout">
+            <i class="fa-brands fa-whatsapp"></i>
+            Realizar pedido por WhatsApp
+        </button>
+
+        <p class="index-cart-note">
+            Puedes modificar las cantidades o eliminar productos antes de realizar tu pedido.
+        </p>
+    </div>
+</aside>
+
+</body>
+</html>
